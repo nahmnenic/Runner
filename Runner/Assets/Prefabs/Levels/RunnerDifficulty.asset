@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62cb26351f0148d0a3cdf684a18ba971, type: 3}
+  m_Name: RunnerDifficulty
+  m_EditorClassIdentifier: Assembly-CSharp::GameLevel.DifficultyConfig
+  easy:
+  - {fileID: 4180630961608249321, guid: 1915647579f8789468261e581f212f13, type: 3}
+  - {fileID: 124240453180973499, guid: 6213d54c7922bae4aba502bfc8845472, type: 3}
+  - {fileID: 543582774098584787, guid: 4dfb969c0a8f6a84bb98eaa3369bd1c0, type: 3}
+  - {fileID: 7910264579872948538, guid: 73c0d235b62e517478439bbd8cd568b1, type: 3}
+  - {fileID: 8132575360711676579, guid: 3bf16014c084bc241b4c7dd2e919b4b0, type: 3}
+  medium:
+  - {fileID: 694669430362884829, guid: 9f2e93cba77dffd4393f8838938a7528, type: 3}
+  - {fileID: 5035968496077971843, guid: 962496029e44f17489273c11d1c8bbeb, type: 3}
+  - {fileID: 1348659170506588476, guid: 46874de73e2dd0340b6fb04bb269c893, type: 3}
+  - {fileID: 5378691164708905085, guid: 345e8a05c414cd54e807c000cac7b6c5, type: 3}
+  - {fileID: 5713572928531542501, guid: a1ec65eb63c98954393e394c01df2d4e, type: 3}
+  - {fileID: 4978657571729427337, guid: 1524dbd074f96434fb6384d5867f5f8d, type: 3}
+  hard:
+  - {fileID: 2467120494963969139, guid: 027b5c392609b634cbfd7370a6be5793, type: 3}
+  - {fileID: 499546593898388921, guid: 15c0b512dedc267428d7089de95cd94c, type: 3}
+  - {fileID: 4047386659244131043, guid: 3ff111de358641a41952775269520a67, type: 3}
+  - {fileID: 661558653058875307, guid: bd848cf914d16b24da875b533052d596, type: 3}
+  - {fileID: 6748395816541198574, guid: 6853c365ed0c47142acf6bb187c6ee68, type: 3}
+  openingEasySections: 3
+  maxConsecutiveHard: 3
+  weights:
+  - FromScore: 0
+    Easy: 100
+    Medium: 0
+    Hard: 0
+  - FromScore: 10
+    Easy: 80
+    Medium: 20
+    Hard: 0
+  - FromScore: 20
+    Easy: 60
+    Medium: 40
+    Hard: 0
+  - FromScore: 30
+    Easy: 30
+    Medium: 60
+    Hard: 10
+  - FromScore: 40
+    Easy: 10
+    Medium: 60
+    Hard: 30
+  - FromScore: 50
+    Easy: 5
+    Medium: 45
+    Hard: 50
+  - FromScore: 75
+    Easy: 0
+    Medium: 30
+    Hard: 70
+  - FromScore: 100
+    Easy: 0
+    Medium: 15
+    Hard: 85

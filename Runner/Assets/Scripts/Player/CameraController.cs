@@ -1,20 +1,30 @@
-using System;
 using UnityEngine;
 
 namespace Player
 {
-    public class CameraController : MonoBehaviour
+    [RequireComponent(typeof(Camera))]
+    public sealed class CameraController : MonoBehaviour
     {
+        [SerializeField, Range(0.1f, 0.5f)] private float playerViewportX = 0.27f;
+        private Camera view;
         private PlayerMove _player;
+
+        private void Awake() => view = GetComponent<Camera>();
+
+        private float ViewWidth => 2f * view.orthographicSize * view.aspect;
+        public float VisibleAhead => (1f - playerViewportX) * ViewWidth;
+
         private void Start()
         {
             _player = FindAnyObjectByType<PlayerMove>();
         }
 
-        private void FixedUpdate()
+        private void LateUpdate()
         {
-            var posx = _player.transform.position.x;
-            transform.position = new Vector3(posx, 0, -10);
+            if (!_player) return;
+            var position = transform.position;
+            position.x = _player.transform.position.x + (0.5f - playerViewportX) * ViewWidth;
+            transform.position = position;
         }
     }
 }

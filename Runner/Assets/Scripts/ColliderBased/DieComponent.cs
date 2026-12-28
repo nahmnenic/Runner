@@ -1,25 +1,27 @@
-using System;
-using Player;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace ColliderBased
 {
-    public class DieComponent : MonoBehaviour
+    public sealed class DieComponent : MonoBehaviour
     {
-        [SerializeField] private string _tag;
+        [SerializeField] private string _tag = "Enemy";
+        public bool IsDead { get; private set; }
+        public event System.Action Died;
+
+        public void ResetDeath() => IsDead = false;
+
+        public bool IsHazard(Collider2D other) => other.CompareTag(_tag);
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.gameObject.tag == _tag)
-            {
-                Die();
-            }
+            if (IsHazard(other)) Die();
         }
-        
-        private void Die()
+
+        public void Die()
         {
-            SceneManager.LoadScene("Game");
+            if (IsDead) return;
+            IsDead = true;
+            Died?.Invoke();
         }
     }
 }
