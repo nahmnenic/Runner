@@ -8,7 +8,7 @@ namespace Player
         private PlayerMove _player;
         private void Start()
         {
-            _player = FindObjectOfType<PlayerMove>();
+            _player = FindAnyObjectByType<PlayerMove>();
         }
 
         private void FixedUpdate()

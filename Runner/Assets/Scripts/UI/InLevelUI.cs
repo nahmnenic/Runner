@@ -15,7 +15,7 @@ namespace UI
 
         private void Awake()
         {
-            _player = FindObjectOfType<PlayerMove>();
+            _player = FindAnyObjectByType<PlayerMove>();
         }
 
         private void Start()

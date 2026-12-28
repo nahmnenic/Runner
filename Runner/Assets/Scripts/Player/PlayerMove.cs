@@ -25,9 +25,9 @@ namespace Player
             if (!_isPlay) return;
 
             if (_checkFloor.OnFloor)
-                _rb.velocity = new Vector2(Speed, 0);
+                _rb.linearVelocity = new Vector2(Speed, 0);
             else
-                _rb.velocity = new Vector2(Speed, FallPower*_rb.gravityScale);
+                _rb.linearVelocity = new Vector2(Speed, FallPower*_rb.gravityScale);
         }
 
         private void Update()
